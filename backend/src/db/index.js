@@ -173,11 +173,9 @@ CREATE TABLE IF NOT EXISTS stock_adjustments (
   reason TEXT DEFAULT '',
   created_at TEXT DEFAULT (datetime('now'))
 );
-`.split(';').map(s => s.trim()).filter(Boolean);
+`;
 
-  for (const stmt of statements) {
-    await client.execute(stmt);
-  }
+  await client.executeMultiple(statements);
 
   const companyRow = await dbGet('SELECT * FROM company WHERE id = 1');
   if (!companyRow) {
