@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: stockledger
+    runtime: node
+    plan: free
+    buildCommand: "cd frontend && npm install && npm run build && cd ../backend && npm install"
+    startCommand: "cd backend && npm start"
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SHOP_USERNAME
+        sync: false
+      - key: SHOP_PASSWORD
+        sync: false
